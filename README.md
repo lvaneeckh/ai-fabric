@@ -21,7 +21,6 @@ Every lab lives in its own folder under `labs/`. Today there is one:
 | `labs/rail-optimized/rail-optimized.clab.yml.annotations.json` | VS Code Containerlab TopoViewer layout (node positions, regions) |
 | `labs/rail-optimized/configs/fabric/` | SR Linux startup configs (front-end + back-end) |
 | `labs/rail-optimized/configs/servers/` | GPU-server stand-in bootstrap scripts |
-| `labs/rail-optimized/rail-optimized.grafana.json`, `…flow_panel.yaml` | Grafana dashboard + flow panel for traffic visualization |
 | `documentation/` | The documentation site (Zensical) |
 
 ## Run the lab

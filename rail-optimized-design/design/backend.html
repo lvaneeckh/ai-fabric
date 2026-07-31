@@ -1,0 +1,1541 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deep dive into AI back-end networking fabrics: the data-center networks that interconnect GPUs. Theory plus a hands-on Containerlab lab.">
+      
+      
+        <meta name="author" content="Louis Van Eeckhoudt">
+      
+      
+        <link rel="canonical" href="https://lvaneeckh.github.io/ai-fabrics/rail-optimized-design/design/backend.html">
+      
+      
+        <link rel="prev" href="./index.html">
+      
+      
+        <link rel="next" href="./frontend.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.46">
+    
+    
+      
+        <title>Back-end Network - AI Fabrics</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.19d3147f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/qos-animation.css">
+    
+      <link rel="stylesheet" href="../../assets/clab-ui-viewer/embed.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/clab-ui.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#back-end-network" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="AI Fabrics" class="md-header__button md-logo" aria-label="AI Fabrics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Fabrics
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Back-end Network
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/lvaneeckh/ai-fabrics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lvaneeckh/ai-fabrics
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../qos.html" class="md-tabs__link">
+        
+  
+  QoS & Congestion Control
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./index.html" class="md-tabs__link">
+          
+  
+  Rail-Optimized Design
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="AI Fabrics" class="md-nav__button md-logo" aria-label="AI Fabrics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    AI Fabrics
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lvaneeckh/ai-fabrics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    lvaneeckh/ai-fabrics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  QoS & Congestion Control
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rail-Optimized Design
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Rail-Optimized Design
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Network Design
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Network Design
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Back-end Network
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="backend.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Back-end Network
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topology-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Topology at a glance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-gpu-server-attaches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How a GPU server attaches
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#leaf-port-budget-non-blocking-11-subscription" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Leaf port budget &amp; non-blocking 1:1 subscription
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#addressing-ipv6-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Addressing: IPv6 only
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Addressing: IPv6 only">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-facing-downlinks-slaac" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Server-facing downlinks: SLAAC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fabric-links-unnumbered" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fabric links: unnumbered
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-ebgp-with-dynamic-neighbors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Routing: eBGP with dynamic neighbors
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Routing: eBGP with dynamic neighbors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#as-numbering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AS numbering
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leaf-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Leaf configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spine-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spine configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traffic-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Traffic paths
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why this shape?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./frontend.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Front-end Network
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started with the Lab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topology-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Topology at a glance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-gpu-server-attaches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How a GPU server attaches
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#leaf-port-budget-non-blocking-11-subscription" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Leaf port budget &amp; non-blocking 1:1 subscription
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#addressing-ipv6-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Addressing: IPv6 only
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Addressing: IPv6 only">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-facing-downlinks-slaac" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Server-facing downlinks: SLAAC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fabric-links-unnumbered" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fabric links: unnumbered
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-ebgp-with-dynamic-neighbors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Routing: eBGP with dynamic neighbors
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Routing: eBGP with dynamic neighbors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#as-numbering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AS numbering
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leaf-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Leaf configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spine-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spine configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traffic-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Traffic paths
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why this shape?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../index.html" class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="./index.html" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Rail-Optimized Design
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="./index.html" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Network Design
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+    <a href="https://github.com/lvaneeckh/ai-fabrics/edit/master/docs/rail-optimized-design/design/backend.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/lvaneeckh/ai-fabrics/raw/master/docs/rail-optimized-design/design/backend.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-code-2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5M5 16l-3 3 3 3M9 22l3-3-3-3"/></svg>
+    </a>
+  
+
+
+<h1 id="back-end-network">Back-end Network<a class="headerlink" href="#back-end-network" title="Permanent link">&para;</a></h1>
+<p>The back-end is the fabric that matters for AI: it carries <strong>GPU-to-GPU RoCEv2
+traffic</strong> and nothing else. It is a <strong>routed IPv6 leaf–spine</strong>, rail-optimized,
+built from two stripes joined by two spines. This page covers its topology,
+cabling, addressing and routing. The congestion control that makes it <em>lossless</em>
+is a chapter of its own. See <strong><a href="../../qos.html">QoS &amp; Congestion Control</a></strong>.</p>
+<h2 id="topology-at-a-glance">Topology at a glance<a class="headerlink" href="#topology-at-a-glance" title="Permanent link">&para;</a></h2>
+<figure>
+    <div class='mxgraph'
+            style='max-width:100%;border:1px solid transparent;margin:0 auto; display:block; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); border-radius: 0.25rem;'
+            data-mxgraph='{"url":"../images/backend-topology.drawio","page":0,"zoom":2,"highlight":"#0000ff","nav":true,"resize":true,"edit":"_blank","dark-mode":false}'>
+    </div>
+    <figcaption>Back-end Fabric Topology</figcaption>
+</figure>
+
+<ul>
+<li><strong>8 leaves</strong>, four per stripe. Within a stripe, each leaf is a <strong>rail</strong>.</li>
+<li><strong>2 spines</strong>, each connected to <strong>every</strong> leaf in <strong>both</strong> stripes. They are
+  the stripe connectors and the only inter-stripe path.</li>
+<li><strong>Servers</strong> attach only to the leaves of their own stripe.</li>
+</ul>
+<h2 id="how-a-gpu-server-attaches">How a GPU server attaches<a class="headerlink" href="#how-a-gpu-server-attaches" title="Permanent link">&para;</a></h2>
+<p>Each server has 8 back-end NICs (<code>eth1</code>–<code>eth8</code>). They are spread across the four
+leaves of the server's stripe, <strong>two NICs per leaf</strong>, so the server touches every
+rail. On the leaf side, each server consumes one physical 400G port broken into
+two logical sub-ports:</p>
+<table>
+<thead>
+<tr>
+<th>Server NIC</th>
+<th>Lands on leaf</th>
+<th>Leaf sub-port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eth1</code></td>
+<td>leaf1 (rail 0)</td>
+<td><code>e1-N/1</code></td>
+</tr>
+<tr>
+<td><code>eth5</code></td>
+<td>leaf1 (rail 0)</td>
+<td><code>e1-N/2</code></td>
+</tr>
+<tr>
+<td><code>eth2</code></td>
+<td>leaf2 (rail 1)</td>
+<td><code>e1-N/1</code></td>
+</tr>
+<tr>
+<td><code>eth6</code></td>
+<td>leaf2 (rail 1)</td>
+<td><code>e1-N/2</code></td>
+</tr>
+<tr>
+<td><code>eth3</code></td>
+<td>leaf3 (rail 2)</td>
+<td><code>e1-N/1</code></td>
+</tr>
+<tr>
+<td><code>eth7</code></td>
+<td>leaf3 (rail 2)</td>
+<td><code>e1-N/2</code></td>
+</tr>
+<tr>
+<td><code>eth4</code></td>
+<td>leaf4 (rail 3)</td>
+<td><code>e1-N/1</code></td>
+</tr>
+<tr>
+<td><code>eth8</code></td>
+<td>leaf4 (rail 3)</td>
+<td><code>e1-N/2</code></td>
+</tr>
+</tbody>
+</table>
+<p>…where <code>N</code> is the server index within the stripe (server1 → <code>e1-1</code>, server2 →
+<code>e1-2</code>, …). So on <code>be-stripe1-leaf1</code>, server1's two rail-0 NICs land on
+<code>ethernet-1/1/1</code> and <code>ethernet-1/1/2</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Two NICs per leaf ≠ a bond on the back-end</p>
+<p>Unlike the front-end, the back-end host links are <strong>not</strong> bonded. Each NIC is an
+independent routed endpoint that gets its own IPv6 address by SLAAC. NCCL/RCCL
+picks the NIC; the network just routes. Bonding would hide paths from ECMP and
+the collective library.</p>
+</div>
+<h2 id="leaf-port-budget-non-blocking-11-subscription">Leaf port budget &amp; non-blocking 1:1 subscription<a class="headerlink" href="#leaf-port-budget-non-blocking-11-subscription" title="Permanent link">&para;</a></h2>
+<p>Each leaf is provisioned so that <strong>downlink capacity equals uplink capacity</strong>,
+the definition of a non-blocking fabric:</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Physical ports</th>
+<th>Broken out to</th>
+<th>Logical 400G links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Downlinks</strong> (to servers)</td>
+<td><code>e1-1 … e1-4</code> (4)</td>
+<td>×2</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><strong>Uplinks</strong> (to spines)</td>
+<td><code>e1-61 … e1-64</code> (4)</td>
+<td>×2</td>
+<td><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>e1-61</code>, <code>e1-62</code> go to <strong>be-spine1</strong>; <code>e1-63</code>, <code>e1-64</code> go to <strong>be-spine2</strong>. That
+is 4 logical uplinks to each spine, 8 total, exactly matching the 8 logical
+downlinks. No leaf can oversubscribe its spine uplinks, so a rail can never be a
+bottleneck.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># every 400G port is broken into two logical sub-ports
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>set / interface ethernet-1/1 breakout-mode breakout-port-speed 400G
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>set / interface ethernet-1/1 breakout-mode num-breakout-ports 2
+</span></code></pre></div>
+<p>On the <strong>spine</strong> side, 16 physical ports (<code>e1-1 … e1-16</code>) each break into two,
+for 32 logical ports, 4 per leaf × 8 leaves. Ports <code>e1-1 … e1-8</code> face stripe 1,
+<code>e1-9 … e1-16</code> face stripe 2.</p>
+<h2 id="addressing-ipv6-only">Addressing: IPv6 only<a class="headerlink" href="#addressing-ipv6-only" title="Permanent link">&para;</a></h2>
+<p>The back-end is <strong>IPv6-only</strong> and deliberately avoids hand-assigned point-to-point
+subnets on the fabric.</p>
+<h3 id="server-facing-downlinks-slaac">Server-facing downlinks: SLAAC<a class="headerlink" href="#server-facing-downlinks-slaac" title="Permanent link">&para;</a></h3>
+<p>Each leaf downlink is a <code>/64</code> with the leaf as the router. The leaf advertises
+the prefix and the server auto-configures (SLAAC), with no per-host addressing to
+maintain:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>set / interface ethernet-1/1/1 subinterface 0 ipv6 address fd00:0101:1:1::1/64
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>set / interface ethernet-1/1/1 subinterface 0 ipv6 router-advertisement \
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    router-role prefix fd00:0101:1:1::/64
+</span></code></pre></div>
+<p>The ULA prefix encodes the topology, <code>fd00:0{stripe}0{leaf}:{port}:{subport}::/64</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Example (<code>fd00:0101:1:2</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01</code></td>
+<td>stripe number</td>
+<td>stripe 1</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>leaf number</td>
+<td>leaf 1</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>leaf downlink port (= server index)</td>
+<td>server 1</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>sub-port / connector</td>
+<td>second NIC of the pair</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fabric-links-unnumbered">Fabric links: unnumbered<a class="headerlink" href="#fabric-links-unnumbered" title="Permanent link">&para;</a></h3>
+<p>Leaf↔spine links carry <strong>no global IPv6 address at all</strong>. They enable IPv6 with
+router advertisements (<code>router-role</code>) so each side learns the other's
+<strong>link-local</strong> address, and BGP peers over that. This is <em>BGP unnumbered</em>: zero
+IP addressing to plan on the fabric, and it composes perfectly with dynamic
+neighbors.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>set / interface ethernet-1/61/1 subinterface 0 ipv6 admin-state enable
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>set / interface ethernet-1/61/1 subinterface 0 ipv6 router-advertisement \
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    router-role admin-state enable
+</span></code></pre></div>
+<h2 id="routing-ebgp-with-dynamic-neighbors">Routing: eBGP with dynamic neighbors<a class="headerlink" href="#routing-ebgp-with-dynamic-neighbors" title="Permanent link">&para;</a></h2>
+<p>A single <code>default</code> network-instance runs eBGP end to end. There is <strong>no EVPN and
+no VXLAN</strong> on the back-end. Pure IP routing keeps the data path lean and every
+path visible to ECMP.</p>
+<h3 id="as-numbering">AS numbering<a class="headerlink" href="#as-numbering" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>ASN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>be-spine1</code>, <code>be-spine2</code></td>
+<td><strong>65100</strong> (shared)</td>
+</tr>
+<tr>
+<td><code>be-stripe1-leaf1 … 4</code></td>
+<td>65111 – 65114</td>
+</tr>
+<tr>
+<td><code>be-stripe2-leaf1 … 4</code></td>
+<td>65121 – 65124</td>
+</tr>
+</tbody>
+</table>
+<p>Both spines share AS 65100. A leaf therefore sees the two spines as the same AS,
+and the AS-path length to any destination is identical via either spine, which
+is exactly what keeps the two spine paths <strong>equal-cost</strong> for ECMP.</p>
+<h3 id="leaf-configuration">Leaf configuration<a class="headerlink" href="#leaf-configuration" title="Permanent link">&para;</a></h3>
+<p>A leaf peers <em>up</em> to the spines. It uses dynamic neighbors on each uplink,
+constrained to the spine AS, and advertises both IPv4 and IPv6 unicast:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>set / network-instance default protocols bgp autonomous-system 65111
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>set / network-instance default protocols bgp afi-safi ipv4-unicast admin-state enable
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>set / network-instance default protocols bgp afi-safi ipv6-unicast admin-state enable
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>set / network-instance default protocols bgp group spines peer-as 65100
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>set / network-instance default protocols bgp dynamic-neighbors interface ethernet-1/61/1.0 \
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    peer-group spines allowed-peer-as [ 65100 ]
+</span></code></pre></div>
+<h3 id="spine-configuration">Spine configuration<a class="headerlink" href="#spine-configuration" title="Permanent link">&para;</a></h3>
+<p>A spine peers <em>down</em> to any leaf whose AS is in the stripe-leaf range, on every
+fabric port:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>set / network-instance default protocols bgp autonomous-system 65100
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>set / network-instance default protocols bgp dynamic-neighbors interface ethernet-1/1/1.0 \
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    peer-group leafs allowed-peer-as [ 65111..65124 ]
+</span></code></pre></div>
+<h3 id="policy">Policy<a class="headerlink" href="#policy" title="Permanent link">&para;</a></h3>
+<p>The fabric runs a permissive <code>all</code> policy (accept in/out), appropriate for a
+closed, single-purpose GPU fabric where every prefix should be reachable
+everywhere. Tightening this is an easy exercise once the lab is up.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>set / routing-policy policy all default-action policy-result accept
+</span></code></pre></div>
+<h2 id="traffic-paths">Traffic paths<a class="headerlink" href="#traffic-paths" title="Permanent link">&para;</a></h2>
+<p>Putting it together, three cases:</p>
+<ul>
+<li><strong>Same rail, same stripe</strong> (e.g. two GPUs both on rail 0): server → leaf1 →
+  server. <strong>One hop</strong>, never touches a spine. This is the fast path collectives
+  are optimized to use.</li>
+<li><strong>Different rail, same stripe</strong>: server → leafA → <strong>spine</strong> → leafB → server.
+  Two hops via either spine, ECMP-balanced.</li>
+<li><strong>Across stripes</strong>: server → stripe1-leaf → <strong>spine</strong> → stripe2-leaf → server.
+  Also via the shared spines.</li>
+</ul>
+<p>Because both spines are equal-cost, the many large collective flows are hashed
+across all uplinks; see <a href="index.html#ecmp-for-the-elephant-flows">ECMP in the design overview</a>
+and verify it live in the <a href="../lab.html#step-4-verify-ecmp-load-balancing">lab</a>.</p>
+<h2 id="why-this-shape">Why this shape?<a class="headerlink" href="#why-this-shape" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routed L3 to the host (no L2)</td>
+<td>Every path is visible to ECMP; no MAC scale, no flooding, no spanning tree</td>
+</tr>
+<tr>
+<td>IPv6 SLAAC + unnumbered</td>
+<td>Near-zero addressing to plan; add a leaf by cabling + startup config</td>
+</tr>
+<tr>
+<td>eBGP, unique AS/device</td>
+<td>AS-path encodes topology and prevents loops; trivial multipath</td>
+</tr>
+<tr>
+<td>Shared spine AS</td>
+<td>Guarantees equal AS-path length → clean ECMP over both spines</td>
+</tr>
+<tr>
+<td>1:1 non-blocking</td>
+<td>A rail can never be the bottleneck for a collective</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./index.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./frontend.html" class="md-footer__link md-footer__link--next" aria-label="Next: Front-end Network">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Front-end Network
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 &mdash; released under the BSD 3-Clause License.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/lvaneeckh/ai-fabrics" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.action.edit","content.action.view","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.path","navigation.prune","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight","toc.follow"],"search":"../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ee611ef6.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-init.js"></script>
+      
+        <script src="../../javascripts/qos-animation.js"></script>
+      
+        <script src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
+      
+        <script src="../../assets/clab-ui-viewer/embed.js"></script>
+      
+        <script src="../../assets/clab-ui-viewer/clab-ui-zensical.js"></script>
+      
+    
+  </body>
+</html>

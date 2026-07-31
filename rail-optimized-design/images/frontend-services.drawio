@@ -1,0 +1,147 @@
+<mxfile host="65bd71144e">
+    <diagram id="frontend-services" name="Front-end services">
+        <mxGraphModel dx="374" dy="130" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="440" background="light-dark(#ffffff,#1f232b)" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="t1router" value="&lt;b&gt;tenant-1-router&lt;/b&gt; · IP-VRF" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#283593,#9FA8DA);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="76" width="296" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="t2router" value="&lt;b&gt;tenant-2-router&lt;/b&gt; · IP-VRF" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#283593,#9FA8DA);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="342" y="76" width="296" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="extrouter" value="&lt;b&gt;external-router&lt;/b&gt;&lt;br&gt;IP-VRF" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#283593,#9FA8DA);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="76" width="140" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="storrole" value="no IRB — pure L2&#xa;no router attached" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=9;fontStyle=2;fontColor=light-dark(#607D8B,#9AA5B1);" parent="1" vertex="1">
+                    <mxGeometry x="654" y="82" width="140" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="bd110" value="&lt;b&gt;bd-110&lt;/b&gt;&lt;br&gt;VLAN 110&lt;br&gt;10.10.1.0/24" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#1565C0,#64B5F6);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="180" width="140" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="bd120" value="&lt;b&gt;bd-120&lt;/b&gt;&lt;br&gt;VLAN 120&lt;br&gt;10.10.2.0/24" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#1565C0,#64B5F6);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="186" y="180" width="140" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="bd210" value="&lt;b&gt;bd-210&lt;/b&gt;&lt;br&gt;VLAN 210&lt;br&gt;10.20.1.0/24" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#2E7D32,#7FD98A);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="342" y="180" width="140" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="bd220" value="&lt;b&gt;bd-220&lt;/b&gt;&lt;br&gt;VLAN 220&lt;br&gt;10.20.2.0/24" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#2E7D32,#7FD98A);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="498" y="180" width="140" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="storbd" value="&lt;b&gt;mac-vrf-storage&lt;/b&gt;&lt;br&gt;untagged&lt;br&gt;192.168.100.0/24" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#E65100,#FFB74D);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="654" y="180" width="140" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="extbd" value="&lt;b&gt;external-bd-1000&lt;/b&gt;&lt;br&gt;VLAN 1000&lt;br&gt;10.100.0.0/24" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#6A1B9A,#CE7BE0);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="180" width="140" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="srvA" value="server1 … server4" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#546E7A,#90A4AE);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=11;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="273" y="354" width="120" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="srvAsub" value="bond0 untagged · .110 · .120 · .1000" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontSize=9;fontStyle=2;fontColor=light-dark(#607D8B,#9AA5B1);" parent="1" vertex="1">
+                    <mxGeometry x="243" y="394" width="180" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="srvB" value="server5 … server8" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#546E7A,#90A4AE);strokeColor=none;fontColor=light-dark(#FFFFFF,#10161C);fontSize=11;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="583" y="354" width="120" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="srvBsub" value="bond0 untagged · .210 · .220 · .1000" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontSize=9;fontStyle=2;fontColor=light-dark(#607D8B,#9AA5B1);" parent="1" vertex="1">
+                    <mxGeometry x="553" y="394" width="180" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb110" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#90A4AE,#78828F);strokeWidth=2;exitX=0.236;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="t1router" target="bd110" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb110lbl" value="irb0 · 10.10.1.1 anycast-gw" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=light-dark(#37474F,#E6EAF0);" parent="1" vertex="1">
+                    <mxGeometry x="104" y="142" width="150" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb120" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#90A4AE,#78828F);strokeWidth=2;exitX=0.764;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="t1router" target="bd120" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb120lbl" value="irb0 · 10.10.2.1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=light-dark(#37474F,#E6EAF0);" parent="1" vertex="1">
+                    <mxGeometry x="260" y="160" width="90" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb210" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#90A4AE,#78828F);strokeWidth=2;exitX=0.236;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="t2router" target="bd210" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb210lbl" value="irb0 · 10.20.1.1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=light-dark(#37474F,#E6EAF0);" parent="1" vertex="1">
+                    <mxGeometry x="416" y="142" width="90" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb220" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#90A4AE,#78828F);strokeWidth=2;exitX=0.764;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="t2router" target="bd220" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb220lbl" value="irb0 · 10.20.2.1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=light-dark(#37474F,#E6EAF0);" parent="1" vertex="1">
+                    <mxGeometry x="572" y="160" width="90" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb1000" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#90A4AE,#78828F);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="extrouter" target="extbd" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="irb1000lbl" value="irb0 · 10.100.0.1" style="text;html=1;align=right;verticalAlign=middle;fontSize=9;fontColor=light-dark(#37474F,#E6EAF0);" parent="1" vertex="1">
+                    <mxGeometry x="776" y="142" width="98" height="14" as="geometry"/>
+                </mxCell>
+                <mxCell id="a110" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#1565C0,#64B5F6);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;" parent="1" source="bd110" target="srvA" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="100" y="298"/>
+                            <mxPoint x="291" y="298"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="a120" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#1565C0,#64B5F6);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.38;entryY=0;entryDx=0;entryDy=0;" parent="1" source="bd120" target="srvA" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="256" y="282"/>
+                            <mxPoint x="319" y="282"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="a210" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#2E7D32,#7FD98A);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;" parent="1" source="bd210" target="srvB" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="412" y="291"/>
+                            <mxPoint x="601" y="291"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="a220" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#2E7D32,#7FD98A);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.38;entryY=0;entryDx=0;entryDy=0;" parent="1" source="bd220" target="srvB" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="568" y="282"/>
+                            <mxPoint x="629" y="282"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="astorA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#E65100,#FFB74D);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" parent="1" source="storbd" target="srvA" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="724" y="298"/>
+                            <mxPoint x="347" y="298"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="astorB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#E65100,#FFB74D);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" parent="1" source="storbd" target="srvB" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="724" y="298"/>
+                            <mxPoint x="657" y="298"/>
+                            <mxPoint x="657" y="354"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="aextA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#6A1B9A,#CE7BE0);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" parent="1" source="extbd" target="srvA" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="880" y="314"/>
+                            <mxPoint x="375" y="314"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="aextB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;endArrow=none;html=1;strokeColor=light-dark(#6A1B9A,#CE7BE0);strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" parent="1" source="extbd" target="srvB" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="880" y="314"/>
+                            <mxPoint x="685" y="314"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

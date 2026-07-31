@@ -1,0 +1,19 @@
+/* Hide editor/deploy chrome when App is mounted with chrome="viewer". */
+.clab-ui-embed .MuiAppBar-root,
+.clab-ui-embed [data-testid="app-bar"],
+.clab-ui-embed [data-testid="context-panel"],
+.clab-ui-embed [data-testid="lifecycle-toolbar"] {
+  display: none !important;
+}
+
+/* Static docs embed: no live lab state to show on nodes. */
+.clab-ui-embed .topology-node-runtime-badge,
+.clab-ui-embed .react-flow__node-badge {
+  display: none !important;
+}
+
+.clab-ui-embed-error {
+  color: var(--md-typeset-color, #c62828);
+  font-size: 0.85rem;
+  margin: 1rem;
+}

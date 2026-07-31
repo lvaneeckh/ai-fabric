@@ -1,0 +1,91 @@
+/* AI Fabrics: small presentational tweaks on top of the Zensical theme. */
+
+/* Center rendered Mermaid diagrams and give them a little breathing room. */
+pre.mermaid {
+  text-align: center;
+  margin: 1.2rem 0;
+}
+
+/* Figures used for the topology SVG and other embedded images. */
+figure {
+  margin: 1.4rem auto;
+  text-align: center;
+}
+
+figure img,
+figure svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+figure figcaption {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  margin-top: 0.4rem;
+}
+
+/* Verbatim terminal output that draws box-art tables (e.g. `containerlab
+   inspect`). The theme's code font is JetBrains Mono, served from Google Fonts
+   as a latin subset that has no U+2500-257F box-drawing glyphs, so the browser
+   falls back per-character to a font with a different advance width: the rules
+   come out dashed and the columns drift. Pin these blocks to a stack of fonts
+   that cover ASCII *and* box drawing in one face so every column lines up. */
+.md-typeset .clab-output code,
+.md-typeset .clab-output pre {
+  font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas,
+    "Courier New", monospace;
+  font-variant-ligatures: none;
+  font-size: 0.62rem;
+  line-height: 1.35;
+}
+
+/* Slightly tighter, denser tables for the many port/AS/VLAN mapping tables. */
+.md-typeset table:not([class]) th {
+  white-space: nowrap;
+}
+
+/* draw.io diagrams embedded via the diagram() macro (main.py), rendered by
+   the diagrams.net viewer into a <div class="mxgraph">. Mirrors containerlab's
+   presentation. */
+.mxgraph {
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: light-dark(#ffffff, #1f232b);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* The diagram uses draw.io "adaptive colours" (light-dark(<light>,<dark>) in the
+   shape styles), which the browser resolves against the CSS `color-scheme` of the
+   element. Bind `color-scheme` to the site's palette toggle so the diagram tracks
+   the page's light/dark switch rather than the OS setting. */
+[data-md-color-scheme="default"] {
+  color-scheme: light;
+}
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+}
+
+/* The diagrams.net viewer writes an inline `color-scheme` onto BOTH the .mxgraph
+   container and the rendered <svg> (see viewer-static.min.js), driven by the OS
+   `prefers-color-scheme` rather than the palette toggle. Left alone, the container
+   is pinned to `light`, so its light-dark() background paints white behind the dark
+   diagram (an ugly white frame in dark mode). Override the scheme on both elements
+   to match the active palette. `!important` is required to beat the inline style.
+   `.geDiagramContainer` is the fullscreen lightbox the viewer appends to <body>
+   when the diagram is clicked to expand; it needs the same treatment. */
+[data-md-color-scheme="default"] .mxgraph,
+[data-md-color-scheme="default"] .mxgraph svg,
+[data-md-color-scheme="default"] .geDiagramContainer,
+[data-md-color-scheme="default"] .geDiagramContainer svg {
+  color-scheme: light !important;
+}
+[data-md-color-scheme="slate"] .mxgraph,
+[data-md-color-scheme="slate"] .mxgraph svg,
+[data-md-color-scheme="slate"] .geDiagramContainer,
+[data-md-color-scheme="slate"] .geDiagramContainer svg {
+  color-scheme: dark !important;
+}

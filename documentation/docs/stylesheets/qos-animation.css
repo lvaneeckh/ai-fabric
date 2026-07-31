@@ -1,0 +1,242 @@
+/* Styles for the ECN / PFC / DCQCN animation on the QoS page (qos-animation.js).
+   Colors are defined once as custom properties, with dark-scheme overrides, so
+   the scene follows the site's light/dark toggle. */
+
+.qos-anim {
+  --qa-data: #2a78d6;   /* RoCEv2 data packets + queue fill */
+  --qa-ce: #eda100;     /* ECN CE-marked packets */
+  --qa-cnp: #4a3aa7;    /* CNPs */
+  --qa-pause: #d03b3b;  /* PFC PAUSE frames */
+  --qa-ink: var(--md-default-fg-color, #0b0b0b);
+  --qa-ink-2: var(--md-default-fg-color--light, #52514e);
+  --qa-ink-3: var(--md-default-fg-color--lighter, #898781);
+  --qa-hairline: var(--md-default-fg-color--lightest, rgba(11, 11, 11, 0.1));
+
+  margin: 1.2rem 0;
+  padding: 0.9rem 1rem 0.7rem;
+  border: 1px solid var(--qa-hairline);
+  border-radius: 0.4rem;
+}
+
+[data-md-color-scheme="slate"] .qos-anim {
+  --qa-data: #3987e5;
+  --qa-ce: #c98500;
+  --qa-cnp: #9085e9;
+  --qa-pause: #e66767;
+}
+
+.qos-anim svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qos-anim svg text {
+  font-family: var(--md-text-font-family, system-ui, sans-serif);
+  fill: var(--qa-ink-2);
+}
+
+/* controls */
+.qa-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.qa-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qa-btn {
+  font: inherit;
+  font-size: 0.68rem;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--qa-hairline);
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--qa-ink);
+  cursor: pointer;
+  min-width: 4.2em;
+}
+
+.qa-btn:hover {
+  border-color: var(--qa-ink-3);
+}
+
+/* phase jump group: sits to the right of the playback buttons */
+.qa-phases {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--qa-hairline);
+}
+
+.qa-phases-label {
+  font-size: 0.66rem;
+  color: var(--qa-ink-3);
+  margin-right: 0.15rem;
+}
+
+.qa-phase-btn.qa-phase-active {
+  border-color: var(--qa-data);
+  color: var(--qa-data);
+  font-weight: 700;
+}
+
+/* scene */
+.qa-node-rect {
+  fill: none;
+  stroke: var(--qa-ink-3);
+  stroke-width: 1.4;
+}
+
+.qa-node.qa-paused .qa-node-rect {
+  stroke: var(--qa-pause);
+  stroke-width: 2.2;
+}
+
+/* incast sender: dimmed until it bursts, then highlighted */
+.qa-node.qa-incast {
+  transition: opacity 0.3s ease;
+}
+
+.qa-node.qa-incast.qa-idle {
+  opacity: 0.4;
+}
+
+.qa-node.qa-incast.qa-active .qa-node-rect {
+  stroke: var(--qa-data);
+  stroke-width: 2.2;
+}
+
+.qa-node-title {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--qa-ink);
+}
+
+.qa-node-sub,
+.qa-threshold-label {
+  font-size: 11.5px;
+  fill: var(--qa-ink-3);
+}
+
+.qa-lane {
+  stroke: var(--qa-hairline);
+  stroke-width: 2;
+}
+
+.qa-lane-label {
+  font-size: 12px;
+  fill: var(--qa-ink-3);
+}
+
+.qa-meter-track {
+  fill: var(--qa-hairline);
+}
+
+.qa-meter-fill {
+  fill: var(--qa-data);
+}
+
+.qa-headroom {
+  fill: var(--qa-pause);
+  opacity: 0.12;
+}
+
+.qa-queue-fill {
+  fill: var(--qa-data);
+}
+
+.qa-queue-fill.qa-q-mark {
+  fill: var(--qa-ce);
+}
+
+.qa-queue-fill.qa-q-crit {
+  fill: var(--qa-pause);
+}
+
+.qa-threshold {
+  stroke: var(--qa-ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+/* moving marks */
+.qa-pkt-data {
+  fill: var(--qa-data);
+}
+
+.qa-pkt-ce {
+  fill: var(--qa-ce);
+  stroke: var(--qa-ink);
+  stroke-width: 0.8;
+}
+
+.qa-pkt-cnp {
+  fill: var(--qa-cnp);
+}
+
+.qa-pause-frame rect {
+  fill: var(--qa-pause);
+}
+
+.qa-pause-frame text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+/* stats + legend */
+.qa-stats {
+  display: flex;
+  gap: 1.6rem;
+  margin: 0.5rem 0 0.2rem;
+  flex-wrap: wrap;
+}
+
+.qa-stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--qa-ink);
+  margin-right: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qa-stat-label,
+.qa-chip {
+  font-size: 0.66rem;
+  color: var(--qa-ink-2);
+}
+
+.qa-legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.qa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.qa-dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 0.15rem;
+  display: inline-block;
+}
+
+.qa-dot.qa-c-data { background: var(--qa-data); }
+.qa-dot.qa-c-ce { background: var(--qa-ce); }
+.qa-dot.qa-c-cnp { background: var(--qa-cnp); transform: rotate(45deg); }
+.qa-dot.qa-c-pause { background: var(--qa-pause); }

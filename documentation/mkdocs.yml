@@ -1,0 +1,184 @@
+# Copyright 2026 Nokia
+# Licensed under the BSD 3-Clause License.
+# SPDX-License-Identifier: BSD-3-Clause
+#
+# Zensical configuration for the AI Fabrics documentation.
+# Zensical is the successor to MkDocs / Material for MkDocs, built by the same
+# team. See https://zensical.org/docs/ for the full configuration reference.
+#
+# Zensical reads either zensical.toml or mkdocs.yml/mkdocs.yaml; when the file
+# is YAML it is parsed with the MkDocs schema, so keys live at the top level
+# instead of under [project].
+
+site_name: AI Fabrics
+site_description: >-
+  A deep dive into AI back-end networking fabrics: the data-center networks
+  that interconnect GPUs. Theory plus a hands-on Containerlab lab.
+site_author: Louis Van Eeckhoudt
+site_url: https://lvaneeckh.github.io/ai-fabrics/
+
+copyright: >-
+  Copyright &copy; 2026 &mdash; released under the BSD 3-Clause License.
+
+repo_name: lvaneeckh/ai-fabrics
+repo_url: https://github.com/lvaneeckh/ai-fabrics
+
+# Clean, MkDocs-style .html URLs (matches the previous mkdocs configuration).
+use_directory_urls: false
+
+# ---------------------------------------------------------------------------
+# Navigation
+# ---------------------------------------------------------------------------
+nav:
+  - Home: index.md
+  - QoS & Congestion Control: qos.md
+  - Rail-Optimized Design:
+      - Getting Started with the Lab: rail-optimized-design/index.md
+      - Network Design:
+          - Overview: rail-optimized-design/design/index.md
+          - Back-end Network: rail-optimized-design/design/backend.md
+          - Front-end Network: rail-optimized-design/design/frontend.md
+
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/qos-animation.css
+  - assets/clab-ui-viewer/embed.css
+  - stylesheets/clab-ui.css
+
+extra_javascript:
+  - javascripts/mermaid-init.js
+  - javascripts/qos-animation.js
+  # diagrams.net viewer: renders the <div class="mxgraph"> elements emitted
+  # by the diagram() macro (see main.py).
+  - https://viewer.diagrams.net/js/viewer-static.min.js
+  # clab-ui view-only embed: renders <div class="clab-ui-embed"> from clab_topology() macro.
+  - assets/clab-ui-viewer/embed.js
+  - assets/clab-ui-viewer/clab-ui-zensical.js
+
+# ---------------------------------------------------------------------------
+# Plugins
+# ---------------------------------------------------------------------------
+# mkdocs-macros compatibility: loads main.py from this directory and exposes
+# its macros (e.g. diagram()) as {{ diagram(...) }} inside markdown pages.
+plugins:
+  - macros:
+      module_name: main
+
+# ---------------------------------------------------------------------------
+# Theme
+# ---------------------------------------------------------------------------
+theme:
+  name: material
+  language: en
+  features:
+    - announce.dismiss
+    # Content
+    - content.action.edit
+    - content.action.view
+    - content.code.annotate
+    - content.code.copy
+    - content.code.select
+    - content.footnote.tooltips
+    - content.tabs.link
+    - content.tooltips
+    # Navigation
+    - navigation.footer
+    # navigation.indexes is deliberately OFF: it folds a section's index.md into
+    # the section label itself, which would hide "Getting Started with the Lab"
+    # (rail-optimized-design/index.md) from the sidebar.
+    # - navigation.indexes
+    # - navigation.instant
+    # - navigation.instant.prefetch
+    # - navigation.instant.preview
+    # - navigation.instant.progress
+    - navigation.path
+    - navigation.prune
+    - navigation.sections
+    - navigation.tabs
+    # Keep the tab bar pinned below the header when scrolling down.
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    # Search & table of contents
+    - search.highlight
+    - toc.follow
+  font:
+    code: JetBrains Mono
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: lucide/sun
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: lucide/moon
+        name: Switch to light mode
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lvaneeckh/ai-fabrics
+
+# ---------------------------------------------------------------------------
+# Markdown extensions
+# ---------------------------------------------------------------------------
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.blocks.admonition:
+      types:
+        - note
+        - abstract
+        - info
+        - tip
+        - success
+        - question
+        - warning
+        - failure
+        - danger
+        - bug
+        - example
+        - quote
+  - pymdownx.blocks.details
+  - pymdownx.blocks.tab:
+      alternate_style: true
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde

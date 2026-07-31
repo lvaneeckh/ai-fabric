@@ -1,0 +1,20 @@
+{
+  "name": "ai-fabrics-clab-ui-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "postbuild": "cp zensical/clab-ui-zensical.js ../docs/assets/clab-ui-viewer/"
+  },
+  "dependencies": {
+    "@srl-labs/clab-ui": "file:../../../clab-ui",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.2"
+  }
+}

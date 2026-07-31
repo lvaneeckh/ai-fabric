@@ -1,4 +1,4 @@
-name: ai-fabric
+name: rail-optimized
 prefix: __lab-name
 
 topology:
@@ -147,10 +147,10 @@ topology:
     ############# FRONT END LINKS #############
 
     # Spine - Leaf
-    - endpoints: [ "fe-spine1:e1-1", "fe-leaf1:e1-27" ]
-    - endpoints: [ "fe-spine1:e1-2", "fe-leaf2:e1-27" ]
-    - endpoints: [ "fe-spine2:e1-1", "fe-leaf1:e1-28" ]
-    - endpoints: [ "fe-spine2:e1-2", "fe-leaf2:e1-28" ]
+    - endpoints: [ "fe-spine1:e1-1-1", "fe-leaf1:e1-31" ]
+    - endpoints: [ "fe-spine1:e1-1-2", "fe-leaf2:e1-31" ]
+    - endpoints: [ "fe-spine2:e1-1-1", "fe-leaf1:e1-32" ]
+    - endpoints: [ "fe-spine2:e1-1-2", "fe-leaf2:e1-32" ]
     # Leaf1 - server
     - endpoints: [ "fe-leaf1:e1-1", "server1:eth9" ]
     - endpoints: [ "fe-leaf1:e1-2", "server2:eth9" ]

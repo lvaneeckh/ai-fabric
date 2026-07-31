@@ -176,7 +176,7 @@ Putting it together, three cases:
 
 Because both spines are equal-cost, the many large collective flows are hashed
 across all uplinks; see [ECMP in the design overview](index.md#ecmp-for-the-elephant-flows)
-and verify it live in the [lab](../index.md#step-4-verify-ecmp-load-balancing).
+and verify it live in the [lab](../lab.md#step-4-verify-ecmp-load-balancing).
 
 ## Why this shape?
 

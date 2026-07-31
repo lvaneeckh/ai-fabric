@@ -35,7 +35,7 @@
       "text": "Stripe 2",
       "position": {
         "x": 1189.183159934163,
-        "y": -97.06958528136684
+        "y": -104.48222785661
       },
       "fontSize": 21,
       "fontColor": "#d4d4d4",
@@ -84,10 +84,10 @@
       "shapeType": "rectangle",
       "position": {
         "x": 756.5152366146449,
-        "y": -74.71399802790188
+        "y": -86.71399802790188
       },
       "width": 516,
-      "height": 138,
+      "height": 151,
       "fillColor": "#FFA663",
       "fillOpacity": 0.2,
       "borderColor": "#d4d4d4",
@@ -467,12 +467,14 @@
   "viewerSettings": {
     "style": "telemetry-style",
     "linkLabelMode": "telemetry-style",
-    "lastNonTelemetryLinkLabelMode": "show-all",
+    "lastNonTelemetryLinkLabelMode": "hide",
     "telemetryNodeSizePx": 60,
     "telemetryInterfaceSizePercent": 45,
     "gridLineWidth": 0.4,
     "gridStyle": "dotted",
     "gridColor": null,
-    "gridBgColor": null
+    "gridBgColor": null,
+    "showRateLabels": false,
+    "autoCreateTrafficRateAnnotations": false
   }
 }

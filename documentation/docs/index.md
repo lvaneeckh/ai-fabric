@@ -11,7 +11,7 @@ plain-language walkthrough of the *why* and the *how* with a
 [Containerlab](https://containerlab.dev) topology you can spin up on a single
 machine and break things in.
 
-The goal is a growing, vendor-honest tour of the AI-networking landscape. We
+The goal is a growing tour of the AI-networking landscape. We
 start with one of the most common building blocks, a **rail-optimized design
 with two stripes**, and more designs (rail-only, multi-plane, …) will follow.
 
@@ -74,9 +74,8 @@ and the whole thing boots from the startup configs in this repository.
 
 The material is meant to be read **and** run. A good path through it:
 
-1. **[Getting Started with the Lab](rail-optimized-design/index.md)**: deploy the
-   topology, verify the fabric, generate traffic, and watch congestion control
-   do its job.
+1. **[Getting Started with the Lab](rail-optimized-design/lab.md)**: deploy the
+   topology, verify the fabric, generate traffic, and explore the configuration responsible for congestion control.
 2. **[Network Design](rail-optimized-design/design/index.md)**: what
    "rail-optimized" and "stripes" actually mean, how the front-end and back-end
    planes divide the work, and the topology, addressing and eBGP routing of the

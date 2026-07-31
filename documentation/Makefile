@@ -34,11 +34,55 @@ build: sync-clab-ui-viewer ## Build the static site into ./site
 pull: ## Pull the latest Zensical image
 	docker pull $(ZENSICAL_IMG)
 
+# ---------------------------------------------------------------------------
+# GitHub Pages
+# ---------------------------------------------------------------------------
+# `make publish` builds the site and commits it to the gh-pages branch, which
+# GitHub Pages serves at the site_url in mkdocs.yml. It needs nothing beyond
+# Docker and git: the commit is made in a throwaway git worktree, so your
+# working tree and current branch are never touched.
+#
+# One-time setup: GitHub repo -> Settings -> Pages -> Source: "Deploy from a
+# branch", branch gh-pages, folder / (root).
+
+PAGES_BRANCH   ?= gh-pages
+PAGES_REMOTE   ?= origin
+PAGES_WORKTREE  = $(CURDIR)/.gh-pages
+
+.PHONY: publish
+publish: build ## Build the docs and publish them to the gh-pages branch
+	@test -d site || { echo "no ./site directory - build failed?"; exit 1; }
+	@rm -rf $(PAGES_WORKTREE)
+	@git worktree prune
+	@git fetch $(PAGES_REMOTE) $(PAGES_BRANCH) || true
+	@if git rev-parse --verify --quiet $(PAGES_REMOTE)/$(PAGES_BRANCH) >/dev/null; then \
+		echo "==> checking out existing $(PAGES_BRANCH)"; \
+		git worktree add -B $(PAGES_BRANCH) $(PAGES_WORKTREE) $(PAGES_REMOTE)/$(PAGES_BRANCH); \
+	else \
+		echo "==> creating orphan branch $(PAGES_BRANCH)"; \
+		git worktree add --detach $(PAGES_WORKTREE) && \
+		git -C $(PAGES_WORKTREE) checkout --orphan $(PAGES_BRANCH); \
+	fi
+	@git -C $(PAGES_WORKTREE) rm -rqf --ignore-unmatch .
+	@cp -R site/. $(PAGES_WORKTREE)/
+	@touch $(PAGES_WORKTREE)/.nojekyll
+	@git -C $(PAGES_WORKTREE) add -A
+	@if git -C $(PAGES_WORKTREE) diff --cached --quiet; then \
+		echo "==> site is unchanged, nothing to publish"; \
+	else \
+		git -C $(PAGES_WORKTREE) commit -q -m "docs: publish from $$(git rev-parse --short HEAD)" && \
+		git -C $(PAGES_WORKTREE) push $(PAGES_REMOTE) $(PAGES_BRANCH) && \
+		echo "==> published to $(PAGES_REMOTE)/$(PAGES_BRANCH)"; \
+	fi
+	@git worktree remove --force $(PAGES_WORKTREE)
+
 .PHONY: clean
 clean: ## Remove the generated site
 	rm -rf site
+	@rm -rf $(PAGES_WORKTREE)
+	@git worktree prune
 
 .PHONY: help
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
-		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
+		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-22s\033[0m %s\n", $$1, $$2}'

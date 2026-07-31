@@ -16,7 +16,7 @@ walks through how they are configured on the SR Linux nodes in the lab.
 
 /// info | Follow along on a live node
 Every `set` command below is taken verbatim from `labs/rail-optimized/configs/fabric/be/*.srl.cfg`
-in the [rail-optimized lab](rail-optimized-design/index.md), so you can match the
+in the [rail-optimized lab](rail-optimized-design/lab.md), so you can match the
 theory to a running node line-for-line. The same QoS policy applies unchanged
 to any other back-end topology.
 ///
@@ -364,7 +364,7 @@ live design consideration, not a settled one.
 ## Try it in the lab
 
 Every profile above is applied on the running nodes of the
-[rail-optimized lab](rail-optimized-design/index.md#step-5-inspect-the-congestion-control-configuration),
+[rail-optimized lab](rail-optimized-design/lab.md#step-5-inspect-the-congestion-control-configuration),
 where you can validate that the configuration itself is correct.
 
 Keep in mind that this is a simulated lab: it can only test the configuration,

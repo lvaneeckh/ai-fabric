@@ -33,11 +33,11 @@ nav:
   - Home: index.md
   - QoS & Congestion Control: qos.md
   - Rail-Optimized Design:
-      - Getting Started with the Lab: rail-optimized-design/index.md
       - Network Design:
           - Overview: rail-optimized-design/design/index.md
           - Back-end Network: rail-optimized-design/design/backend.md
           - Front-end Network: rail-optimized-design/design/frontend.md
+      - Getting Started with the Lab: rail-optimized-design/lab.md
 
 extra_css:
   - stylesheets/extra.css
